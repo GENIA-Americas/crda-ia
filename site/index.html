@@ -247,5 +247,17 @@
       });
     })();
   </script>
+<script>
+      (function () {
+        var hdr = document.querySelector("header") || document.querySelector(".bar");
+        function syncHdr() {
+          if (!hdr) return;
+          var h = Math.ceil(hdr.getBoundingClientRect().height) + 16;
+          document.documentElement.style.setProperty("--header-h", h + "px");
+        }
+        syncHdr();
+        window.addEventListener("resize", syncHdr, { passive: true });
+      })();
+</script>
 </body>
 </html>
