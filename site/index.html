@@ -23,7 +23,7 @@
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); text-size-adjust: 100%; }
     body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font-wix); font-weight: 400; font-size: clamp(15.5px, 0.3vw + 15px, 16.5px); line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: clip; }
-    main[id], section[id] { scroll-margin-top: var(--header-h); }
+    main[id], section[id], form[id] { scroll-margin-top: var(--header-h); }
     a, button, input, select, textarea, summary { touch-action: manipulation; }
     a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
     .bar { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.88); backdrop-filter: saturate(180%) blur(22px); -webkit-backdrop-filter: saturate(180%) blur(22px); border-bottom: 1px solid var(--hairline); padding-top: env(safe-area-inset-top, 0px); }
@@ -117,7 +117,7 @@
       <p class="lead" data-lang="es">Marco técnico voluntario y no vinculante para ministerios, alcaldías y agencias digitales de las Américas.</p>
       <p class="lead" data-lang="en">A voluntary, non-binding technical framework for ministries, municipalities, and digital agencies across the Americas.</p>
       <div class="cta-row">
-        <a href="#briefing" class="btn btn-gold"><span data-lang="es">Solicitar Sesión Técnica</span><span data-lang="en">Request Technical Briefing</span></a>
+        <a href="#briefForm" class="btn btn-gold"><span data-lang="es">Solicitar Sesión Técnica</span><span data-lang="en">Request Technical Briefing</span></a>
         <a href="#annexes" class="btn btn-subtle"><span data-lang="es">Leer Anexos</span><span data-lang="en">Read Annexes</span></a>
       </div>
       <div class="strip">
