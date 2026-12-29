@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRDA-IA — RaceFor.AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Madefor+Text:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f5f7;
+      --ink: #1d1d1f;
+      --muted: #6e6e73;
+      --hairline: rgba(29, 29, 31, 0.1);
+      --gold: #b88a28;
+      --gold-ink: #8a6314;
+      --gold-tint: rgba(184, 138, 40, 0.12);
+      --font-wix: "Wix Madefor Text", "Madefor Text", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font-wix); font-weight: 400; font-size: 16.5px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    .bar { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.78); backdrop-filter: saturate(180%) blur(22px); border-bottom: 1px solid var(--hairline); }
+    .bar-inner { max-width: 980px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); font-size: 14px; letter-spacing: -0.01em; }
+    .brand-mark { width: 7px; height: 7px; border-radius: 999px; background: var(--gold); }
+    .nav { display: flex; align-items: center; gap: 24px; font-size: 13.5px; }
+    .nav a { color: var(--muted); text-decoration: none; transition: color 0.18s ease; }
+    .nav a:hover { color: var(--ink); }
+    .seg { display: inline-flex; padding: 2px; border-radius: 999px; background: var(--surface); border: 1px solid var(--hairline); }
+    .seg button { appearance: none; border: 0; background: transparent; color: var(--muted); font-family: var(--font-wix); font-weight: 400; font-size: 12.5px; padding: 4px 12px; border-radius: 999px; cursor: pointer; }
+    .seg button[aria-pressed="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+    .hero { padding: 108px 0 72px; text-align: center; }
+    .eyebrow { display: block; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-ink); margin: 0 0 20px; }
+    h1 { font-size: clamp(36px, 5.4vw, 60px); line-height: 1.07; font-weight: 400; letter-spacing: -0.03em; margin: 0 auto 22px; max-width: 17ch; }
+    .lead { font-size: clamp(17.5px, 2vw, 20.5px); line-height: 1.55; color: var(--muted); max-width: 56ch; margin: 0 auto 36px; }
+    .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 64px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-family: var(--font-wix); font-weight: 400; font-size: 15px; padding: 11px 22px; border-radius: 999px; border: 1px solid transparent; cursor: pointer; }
+    .btn-gold { background: var(--gold); color: #ffffff; }
+    .btn-subtle { background: var(--surface); color: var(--ink); border-color: var(--hairline); }
+    .strip { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--surface); border-radius: 20px; border: 1px solid var(--hairline); overflow: hidden; text-align: left; }
+    .strip-cell { padding: 22px 24px; border-right: 1px solid var(--hairline); }
+    .strip-cell:last-child { border-right: 0; }
+    .strip-k { font-size: 15px; color: var(--gold-ink); margin: 0 0 4px; }
+    .strip-v { font-size: 13.5px; color: var(--muted); margin: 0; line-height: 1.45; }
+    section { padding: 88px 0; border-top: 1px solid var(--hairline); }
+    .sec-title { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.14; font-weight: 400; letter-spacing: -0.025em; margin: 0 0 12px; }
+    .sec-sub { font-size: 17px; color: var(--muted); max-width: 60ch; margin: 0 0 40px; }
+    .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .tile { background: var(--surface); border-radius: 20px; padding: 26px; border: 1px solid transparent; }
+    .tile-accent { width: 18px; height: 2px; background: var(--gold); border-radius: 2px; margin-bottom: 14px; }
+    .tile h3 { font-size: 17px; font-weight: 400; letter-spacing: -0.01em; margin: 0 0 8px; }
+    .tile p { font-size: 14.5px; line-height: 1.58; color: var(--muted); margin: 0; }
+    .rail { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .rail-item { background: var(--bg); border: 1px solid var(--hairline); border-radius: 18px; padding: 22px; }
+    .rail-tag { font-size: 12px; color: var(--gold-ink); letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 8px; }
+    .rail-item h3 { font-size: 16px; font-weight: 400; margin: 0 0 6px; }
+    .rail-item p { font-size: 14px; color: var(--muted); margin: 0; line-height: 1.55; }
+    .panel { background: var(--surface); border-radius: 24px; padding: 36px; border: 1px solid var(--hairline); }
+    .notice { font-size: 13.5px; color: var(--muted); padding-left: 14px; border-left: 2px solid var(--gold); margin: 0 0 24px; }
+    .fields { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 16px; }
+    label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
+    input, select, textarea { width: 100%; font-family: var(--font-wix); font-weight: 400; font-size: 15px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--hairline); background: var(--bg); color: var(--ink); outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+    textarea { min-height: 92px; resize: vertical; }
+    .panel-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 16px; }
+    .status { font-size: 13.5px; color: var(--gold-ink); }
+    .stack { display: grid; gap: 12px; }
+    details { background: var(--surface); border-radius: 18px; padding: 0 24px; border: 1px solid var(--hairline); }
+    summary { list-style: none; cursor: pointer; padding: 18px 0; font-size: 16px; display: flex; align-items: center; justify-content: space-between; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--gold-ink); font-size: 19px; line-height: 1; }
+    details[open] summary::after { content: "−"; }
+    .drawer { border-top: 1px solid var(--hairline); padding: 16px 0 22px; font-size: 14.5px; color: var(--muted); }
+    .repo-note { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
+    .repo-note a { color: var(--gold-ink); text-decoration: none; }
+    .repo-note a:hover { text-decoration: underline; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--bg); border-radius: 12px; overflow: hidden; }
+    th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+    th { color: var(--gold-ink); font-weight: 400; background: var(--gold-tint); }
+    tr:last-child td { border-bottom: 0; }
+    pre.tree { font-family: var(--font-wix); font-size: 13.5px; line-height: 1.55; white-space: pre; overflow-x: auto; margin: 0; padding: 16px; border-radius: 12px; background: var(--bg); border: 1px solid var(--hairline); color: var(--ink); }
+    footer { border-top: 1px solid var(--hairline); padding: 32px 0 56px; font-size: 13px; color: var(--muted); }
+    .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    .foot-links a { color: inherit; text-decoration: none; }
+    .foot-links a:hover { color: var(--ink); }
+    body[data-lang="es"] [data-lang="en"] { display: none; }
+    body[data-lang="en"] [data-lang="es"] { display: none; }
+    @media (max-width: 860px) { .strip, .bento, .rail { grid-template-columns: 1fr 1fr; } .strip-cell { border-right: 0; border-bottom: 1px solid var(--hairline); } }
+    @media (max-width: 600px) { .nav { display: none; } .hero { padding: 72px 0 48px; } section { padding: 64px 0; } .strip, .bento, .rail, .fields { grid-template-columns: 1fr; } .panel { padding: 24px; border-radius: 20px; } }
+  </style>
+</head>
+<body data-lang="es">
+  <header class="bar">
+    <div class="bar-inner">
+      <a href="#top" class="brand"><span class="brand-mark" aria-hidden="true"></span><span>CRDA-IA</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#capabilities"><span data-lang="es">Capacidades</span><span data-lang="en">Capabilities</span></a>
+        <a href="#pilot"><span data-lang="es">30 Días</span><span data-lang="en">30 Days</span></a>
+        <a href="#briefing"><span data-lang="es">Sesión</span><span data-lang="en">Briefing</span></a>
+        <a href="#annexes"><span data-lang="es">Anexos</span><span data-lang="en">Annexes</span></a>
+      </nav>
+      <div class="seg" role="group" aria-label="Language">
+        <button type="button" data-set-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <main id="top" class="wrap">
+    <section class="hero" style="border-top:0;">
+      <p class="eyebrow"><span data-lang="es">RaceFor.AI · GENIA & Glápagos</span><span data-lang="en">RaceFor.AI · GENIA & Glápagos</span></p>
+      <h1><span data-lang="es">IA soberana sin mover sus datos.</span><span data-lang="en">Sovereign AI without moving your data.</span></h1>
+      <p class="lead" data-lang="es">Marco técnico voluntario y no vinculante para ministerios, alcaldías y agencias digitales de las Américas.</p>
+      <p class="lead" data-lang="en">A voluntary, non-binding technical framework for ministries, municipalities, and digital agencies across the Americas.</p>
+      <div class="cta-row">
+        <a href="#briefing" class="btn btn-gold"><span data-lang="es">Solicitar Sesión Técnica</span><span data-lang="en">Request Technical Briefing</span></a>
+        <a href="#annexes" class="btn btn-subtle"><span data-lang="es">Leer Anexos</span><span data-lang="en">Read Annexes</span></a>
+      </div>
+      <div class="strip">
+        <div class="strip-cell"><p class="strip-k">Zero-Move</p><p class="strip-v" data-lang="es">Cómputo local en su jurisdicción</p><p class="strip-v" data-lang="en">Local runs inside your jurisdiction</p></div>
+        <div class="strip-cell"><p class="strip-k">30 Days</p><p class="strip-v" data-lang="es">Evaluación acotada y reversible</p><p class="strip-v" data-lang="en">Scoped, reversible evaluation</p></div>
+        <div class="strip-cell"><p class="strip-k">Civic Edge</p><p class="strip-v" data-lang="es">Listo para redes intermitentes</p><p class="strip-v" data-lang="en">Built for intermittent networks</p></div>
+        <div class="strip-cell"><p class="strip-k">Non-Binding</p><p class="strip-v" data-lang="es">Sin tratados ni compras eludidas</p><p class="strip-v" data-lang="en">No treaties or procurement bypass</p></div>
+      </div>
+    </section>
+    <section id="capabilities">
+      <h2 class="sec-title"><span data-lang="es">Diseñado para cero fricción institucional.</span><span data-lang="en">Engineered for zero institutional friction.</span></h2>
+      <p class="sec-sub" data-lang="es">Adopte un solo módulo compatible con su mandato actual. Glápagos valida en origen y GENIA coordina flujos auditables.</p>
+      <p class="sec-sub" data-lang="en">Adopt one module aligned with your current mandate. Glápagos validates at source while GENIA coordinates auditable flows.</p>
+      <div class="bento">
+        <div class="tile"><div class="tile-accent"></div><h3>Zero-Move Compliance</h3><p data-lang="es">Controles de calidad y benchmarks donde reside el dato; solo métricas agregadas salen del entorno.</p><p data-lang="en">Quality checks and benchmarks where data resides; only aggregate metrics leave the environment.</p></div>
+        <div class="tile"><div class="tile-accent"></div><h3>Data-to-Compute Value-Back</h3><p data-lang="es">Matriz interna de priorización técnica para colas compartidas. Sin valor monetario ni bursátil.</p><p data-lang="en">Internal scheduling matrix for shared test queues. Zero monetary or financial value.</p></div>
+        <div class="tile"><div class="tile-accent"></div><h3>Civic Edge Readiness</h3><p data-lang="es">Perfiles por lotes y sincronización diferida para clínicas rurales y municipios pequeños.</p><p data-lang="en">Batch profiles and deferred sync for rural clinics and small municipalities.</p></div>
+        <div class="tile"><div class="tile-accent"></div><h3><span data-lang="es">Co-Custodia Lingüística</span><span data-lang="en">Linguistic Co-Custodianship</span></h3><p data-lang="es">Atribución, linaje y consentimiento alineados con marcos nacionales y acuerdos comunitarios.</p><p data-lang="en">Attribution, lineage, and consent aligned with domestic law and community arrangements.</p></div>
+        <div class="tile"><div class="tile-accent"></div><h3><span data-lang="es">Kits de 30 Días</span><span data-lang="en">30-Day Kits</span></h3><p data-lang="es">Diccionarios mínimos, configuraciones replicables y notas preventivas anónimas.</p><p data-lang="en">Minimal dictionaries, replicable configs, and anonymized preventive notes.</p></div>
+        <div class="tile"><div class="tile-accent"></div><h3><span data-lang="es">Separación de Evidencia</span><span data-lang="en">Evidence Separation</span></h3><p data-lang="es">Scripts reproducibles separados de borradores editoriales y decisiones de política.</p><p data-lang="en">Reproducible scripts separated from editorial drafts and policy decisions.</p></div>
+      </div>
+    </section>
+    <section id="pilot">
+      <h2 class="sec-title"><span data-lang="es">Un ciclo de 30 días.</span><span data-lang="en">One 30-day cycle.</span></h2>
+      <p class="sec-sub" data-lang="es">Escenario de referencia con series agregadas o sintéticas en redes locales de salud.</p>
+      <p class="sec-sub" data-lang="en">Reference scenario using aggregate or synthetic series across local health networks.</p>
+      <div class="rail">
+        <div class="rail-item"><p class="rail-tag"><span data-lang="es">Semana 1</span><span data-lang="en">Week 1</span></p><h3><span data-lang="es">Marco Jurídico</span><span data-lang="en">Legal Scope</span></h3><p data-lang="es">Revisión interna y diccionario mínimo agregado.</p><p data-lang="en">Internal review and minimal aggregate dictionary.</p></div>
+        <div class="rail-item"><p class="rail-tag"><span data-lang="es">Semana 2</span><span data-lang="en">Week 2</span></p><h3>Glápagos</h3><p data-lang="es">Bloqueo de formatos inválidos y líneas base locales.</p><p data-lang="en">Malformed-format guards and local baselines.</p></div>
+        <div class="rail-item"><p class="rail-tag"><span data-lang="es">Semana 3</span><span data-lang="en">Week 3</span></p><h3>GENIA</h3><p data-lang="es">Alertas consolidadas y prueba en baja conectividad.</p><p data-lang="en">Consolidated alerts and low-bandwidth testing.</p></div>
+        <div class="rail-item"><p class="rail-tag"><span data-lang="es">Semana 4</span><span data-lang="en">Week 4</span></p><h3><span data-lang="es">Lectura Ejecutiva</span><span data-lang="en">Executive Readout</span></h3><p data-lang="es">Métricas de estabilidad y decisión soberana.</p><p data-lang="en">Stability metrics and sovereign next steps.</p></div>
+      </div>
+    </section>
+    <section id="briefing">
+      <h2 class="sec-title"><span data-lang="es">Sesión técnica sin compromiso.</span><span data-lang="en">Zero-commitment briefing.</span></h2>
+      <div class="panel">
+        <p class="notice" data-lang="es">Preparación de consulta informativa; no constituye adhesión formal ni compromiso contractual.</p>
+        <p class="notice" data-lang="en">Informational inquiry draft; does not constitute formal adhesion or contractual commitment.</p>
+        <form id="briefForm">
+          <div class="fields">
+            <div><label for="org"><span data-lang="es">Institución</span><span data-lang="en">Institution</span></label><input id="org" type="text" required placeholder="Ministerio / Municipio / Agencia" /></div>
+            <div><label for="email"><span data-lang="es">Correo institucional</span><span data-lang="en">Official email</span></label><input id="email" type="email" required placeholder="nombre@institucion.gob" /></div>
+            <div><label for="tier"><span data-lang="es">Ámbito</span><span data-lang="en">Tier</span></label><select id="tier"><option value="National">National / Nacional</option><option value="State-Provincial">State-Provincial / Estatal</option><option value="Municipal">Municipal / Municipal</option><option value="Public Research">Public Research / Academia</option></select></div>
+            <div><label for="format"><span data-lang="es">Formato</span><span data-lang="en">Format</span></label><select id="format"><option value="Executive Briefing">Executive Briefing (No Data)</option><option value="Synthetic Zero-Move Demo">Synthetic Zero-Move Demo</option><option value="Civic Edge Review">Civic Edge Review</option></select></div>
+          </div>
+          <div><label for="notes"><span data-lang="es">Notas (opcional)</span><span data-lang="en">Notes (optional)</span></label><textarea id="notes" placeholder="Calendario, requisitos legales o preguntas..."></textarea></div>
+          <div class="panel-foot">
+            <button type="submit" class="btn btn-gold"><span data-lang="es">Preparar Consulta</span><span data-lang="en">Prepare Inquiry</span></button>
+            <span id="status" class="status" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+    <section id="annexes">
+      <h2 class="sec-title"><span data-lang="es">Documentación de referencia.</span><span data-lang="en">Reference documentation.</span></h2>
+      <div class="stack">
+        <details open><summary><span data-lang="es">Anexo A — Carta Marco No Vinculante</span><span data-lang="en">Annex A — Non-Binding Framework Charter</span></summary><div class="drawer"><p data-lang="es" style="margin:0;">La iniciativa CRDA-IA convoca a instituciones de las Américas a intercambiar estándares abiertos y entornos de prueba. Cada entidad conserva plena jurisdicción legal, operativa y presupuestaria.</p><p data-lang="en" style="margin:0;">CRDA-IA convenes institutions across the Americas to exchange open standards and test environments. Each entity retains full legal, operational, and budgetary jurisdiction.</p></div></details>
+        <details><summary><span data-lang="es">Anexo B — Matriz Interna CCC</span><span data-lang="en">Annex B — Internal CCC Matrix</span></summary><div class="drawer"><table data-lang="es"><thead><tr><th>Aporte</th><th>Verificación</th><th>Asignación Interna</th></tr></thead><tbody><tr><td>Catálogo / metadatos</td><td>Esquema, licencia y privacidad</td><td>Prioridad base en colas</td></tr><tr><td>Conectores Zero-Move</td><td>Ejecución local sin mover datos</td><td>Asignación por corrida</td></tr><tr><td>Civic Edge / multilingüe</td><td>Red limitada o co-custodia</td><td>Coordinación entre pares</td></tr><tr><td>Guías reproducibles</td><td>Configuración y notas anónimas</td><td>Difusión en RaceFor.AI</td></tr></tbody></table><table data-lang="en"><thead><tr><th>Input</th><th>Verification</th><th>Internal Allocation</th></tr></thead><tbody><tr><td>Catalog / metadata</td><td>Schema, license & privacy</td><td>Baseline queue priority</td></tr><tr><td>Zero-Move connectors</td><td>Local run, no data movement</td><td>Allocation per run</td></tr><tr><td>Civic Edge / multilingual</td><td>Limited network or co-custody</td><td>Peer coordination</td></tr><tr><td>Reproducible guides</td><td>Config & anonymized notes</td><td>RaceFor.AI publication</td></tr></tbody></table></div></details>
+        <details><summary><span data-lang="es">Anexo C — Repositorio de Evidencia</span><span data-lang="en">Annex C — Evidence Repository</span></summary><div class="drawer"><p class="repo-note"><span data-lang="es">Repositorio abierto: </span><span data-lang="en">Open repository: </span><a href="https://github.com/GENIA-Americas/crda-ia" target="_blank" rel="noopener noreferrer">github.com/GENIA-Americas/crda-ia</a></p><pre class="tree">regional-ai-data-oped/
+├── README.md
+├── GOVERNANCE.md
+├── data/ (raw, processed, sources.yml)
+├── analysis/ (notebooks, scripts)
+├── briefs/YYYY-MM-DD-topic-slug/ (claim-ledger.md, charts, methodology.md)
+├── opeds/YYYY-MM-DD-topic-slug/ (draft.md, pitch-notes.md, publication-log.md)
+└── templates/</pre></div></details>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap foot-inner"><div>RaceFor.AI · CRDA-IA · GENIA & Glápagos</div><div class="foot-links"><a href="https://github.com/GENIA-Americas/crda-ia" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></footer>
+  <script>
+    (function () {
+      const btns = document.querySelectorAll("[data-set-lang]");
+      const body = document.body;
+      function setLang(lang) {
+        const next = lang === "en" ? "en" : "es";
+        body.setAttribute("data-lang", next);
+        document.documentElement.setAttribute("lang", next);
+        btns.forEach((b) => b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === next)));
+        try { localStorage.setItem("crda_lang", next); } catch (e) {}
+      }
+      btns.forEach((b) => b.addEventListener("click", () => setLang(b.getAttribute("data-set-lang"))));
+      try { const saved = localStorage.getItem("crda_lang"); if (saved === "en" || saved === "es") setLang(saved); } catch (e) {}
+      const form = document.getElementById("briefForm");
+      const status = document.getElementById("status");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const org = document.getElementById("org").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const tier = document.getElementById("tier").value;
+        const format = document.getElementById("format").value;
+        const notes = document.getElementById("notes").value.trim();
+        const lang = body.getAttribute("data-lang");
+        const subject = lang === "en" ? "CRDA-IA Technical Briefing Request — " + org : "Solicitud de Sesión Técnica CRDA-IA — " + org;
+        const bodyLines = lang === "en"
+          ? ["Non-binding technical briefing inquiry (CRDA-IA / RaceFor.AI):", "", "Institution: " + org, "Official Email: " + email, "Tier: " + tier, "Format: " + format, "Notes: " + (notes || "None")]
+          : ["Consulta informativa no vinculante (CRDA-IA / RaceFor.AI):", "", "Institución: " + org, "Correo institucional: " + email, "Ámbito: " + tier, "Formato: " + format, "Notas: " + (notes || "Ninguna")];
+        window.location.href = "mailto:admin@genia.ai?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyLines.join("\n"));
+        status.textContent = lang === "en" ? "Opening your email client to admin@genia.ai..." : "Abriendo tu cliente de correo hacia admin@genia.ai...";
+      });
+    })();
+  </script>
+</body>
+</html>
